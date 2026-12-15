@@ -1,0 +1,122 @@
+Task 3 – NLP and Text Classification
+
+ 1. Objective
+
+The objective of this task is to build a machine learning model that automatically classifies customer complaints received through WhatsApp messages into four categories:
+
+- Billing
+- Installation
+- No Connection
+- Slow Speed
+
+ 2. Dataset Description
+
+The dataset used is `tickets.csv`.
+
+It contains 240 customer complaint messages with three columns:
+
+- `ticket_id` – Unique ticket identifier.
+- `text` – Customer complaint message.
+- `category` – Actual complaint category.
+
+The dataset contains four categories:
+
+| Category | Number of Tickets |
+|---|---:|
+| Billing | 68 |
+| Installation | 46 |
+| No Connection | 66 |
+| Slow Speed | 60 |
+| Total | 240 |
+
+3. Text Preprocessing
+
+A custom function named `clean_text()` was created to prepare customer messages.
+
+The following operations are performed:
+
+1. Convert all text into lowercase.
+2. Replace special characters and punctuation with spaces.
+3. Replace repeated spaces with a single space.
+4. Remove unnecessary spaces from the beginning and end.
+
+Example:
+
+- Input: `NET not working!!! Since 9AM...`
+- Output: `net not working since 9am`
+
+ 4. Model Development
+
+A text classification pipeline was developed using:
+
+- TF-IDF Vectorizer: Converts text messages into numerical features.
+- Unigrams and Bigrams: Considers individual words and pairs of words.
+- Multinomial Naive Bayes: Classifies the complaint into one of the four categories.
+- Alpha: 0.1
+
+The dataset was divided into 75% training data and 25% testing data using stratified splitting with random_state=42.
+
+ 5. Model Evaluation
+
+The model was evaluated using accuracy and macro F1-score.
+
+| Evaluation Metric | Result |
+|---|---:|
+| Total test tickets | 60 |
+| Accuracy | 0.967 |
+| Macro F1-score | 0.963 |
+
+Confusion Matrix
+
+The confusion matrix shows the actual and predicted categories.
+
+| Actual / Predicted | Billing | Installation | No Connection | Slow Speed |
+|---|---:|---:|---:|---:|
+| Billing | 17 | 0 | 0 | 0 |
+| Installation | 1 | 10 | 1 | 0 |
+| No Connection | 0 | 0 | 16 | 0 |
+| Slow Speed | 0 | 0 | 0 | 15 |
+
+The model correctly classified 58 out of 60 test tickets.
+
+ 6. Top Words Identified for Each Category
+
+The top five words and word combinations were identified using the trained Naive Bayes model.
+
+| Category | Top 5 Words |
+|---|---|
+| Billing | bill, for, but, payment, month |
+| Installation | new, connection, installation, to, new connection |
+| No Connection | internet, no, no internet, since, working |
+| Slow Speed | slow, speed, very, the, mbps |
+
+These words help explain which text features are strongly associated with each complaint category.
+
+ 7. Incorrect Prediction Analysis
+
+The model incorrectly classified two out of 60 test tickets.
+
+For example, one installation complaint contained the words "bill paid" and "activate connection". The model predicted it as a no-connection complaint instead of installation.
+
+This happened because the message contained words associated with multiple categories. It shows that overlapping words and multiple complaint topics can make classification difficult.
+
+## 8. Human Review for Uncertain Predictions
+
+A confidence threshold of 0.5 was implemented in the `predict_ticket()` function.
+
+If the highest prediction probability is below 0.5, the ticket is classified as `needs_human` and referred to a support agent.
+
+For example:
+
+- `hello` → needs_human
+- A Tamil-script message such as `வணக்கம்` → needs_human
+
+Short messages may not contain enough useful information for reliable classification. Tamil-script messages are also not represented by the English-character preprocessing and vocabulary used in this model.
+
+Human review helps prevent uncertain predictions from being treated as reliable classifications.
+
+ 9. Conclusion
+
+A text classification system was successfully developed using TF-IDF and Multinomial Naive Bayes. It achieved an accuracy of 96.7% and a macro F1-score of 96.3% on the test dataset.
+
+The system can classify common customer complaints into four categories and send uncertain messages to human support agents for further review.
