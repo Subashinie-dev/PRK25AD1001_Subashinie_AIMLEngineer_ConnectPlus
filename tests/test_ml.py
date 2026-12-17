@@ -69,3 +69,9 @@ def test_encode_labels_normalizes_input():
 def test_encode_labels_invalid_value():
     with pytest.raises(KeyError):
         ml_utils.encode_labels(["maybe"])
+
+def test_confusion_counts():
+    y_true = [1, 0, 1, 1, 0, 0, 1, 0]
+    y_pred = [1, 0, 0, 1, 1, 0, 0, 0]
+
+    assert ml_utils.confusion_counts(y_true, y_pred) == (3, 1, 2, 2)
