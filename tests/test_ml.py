@@ -61,3 +61,11 @@ def test_scaler_fits_training_data_only():
     assert len(X_test) == 10
     assert sum(y_test) == 3
     assert all(abs(value) < 1e-6 for value in X_train.mean(axis=0))
+
+def test_encode_labels_normalizes_input():
+    assert ml_utils.encode_labels(["Yes", " no ", "YES", "No"]) == [1, 0, 1, 0]
+
+
+def test_encode_labels_invalid_value():
+    with pytest.raises(KeyError):
+        ml_utils.encode_labels(["maybe"])
