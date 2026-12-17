@@ -33,3 +33,31 @@ def test_baseline_model(customers):
 
 def test_threshold_custom_boundary():
     assert ml_utils.apply_threshold([0.3, 0.29], 0.3) == [1, 0]
+
+
+def split_and_scale(X, y, test_size=0.25, seed=42):
+    """Split first (stratified), then fit the scaler on the TRAINING rows only."""
+    X_train, X_test, y_train, y_test = train_test_split(
+        X, y, test_size=test_size, random_state=seed, stratify=y
+    )
+
+    scaler = StandardScaler().fit(X_train)
+
+    return (
+        scaler.transform(X_train),
+        scaler.transform(X_test),
+        y_train,
+        y_test,
+        scaler
+    )
+
+def test_scaler_fits_training_data_only():
+    X = [[float(i), float(i * i)] for i in range(40)]
+    y = [0] * 28 + [1] * 12
+
+    X_train, X_test, y_train, y_test, scaler = ml_utils.split_and_scale(X, y)
+
+    assert len(X_train) == 30
+    assert len(X_test) == 10
+    assert sum(y_test) == 3
+    assert all(abs(value) < 1e-6 for value in X_train.mean(axis=0))
