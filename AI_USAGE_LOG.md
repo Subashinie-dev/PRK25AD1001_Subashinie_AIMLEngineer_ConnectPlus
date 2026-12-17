@@ -63,3 +63,25 @@ Observation: Without stop-word removal, the words "no" and "not" were retained. 
 Decision: Kept the original TF-IDF configuration without stop-word removal because words such as "no internet" and "not working" carry important meaning in customer complaints.
 
 Verification: Confirmed the vocabulary difference using Python.
+
+Task 4 – Debugging ML Helper Functions
+
+Debugging ML helper functions
+
+AI assistance summary: Used ChatGPT for guidance in understanding and debugging errors in the ML helper functions.
+
+Purpose: To understand the bugs and identify appropriate corrections.
+
+Verification: Wrote and ran pytest tests for the functions. Confirmed that the corrected functions passed the tests.
+
+Understanding automated testing
+
+AI assistance summary: Used ChatGPT to understand pytest test cases, error handling and automated testing concepts.
+
+Purpose: To verify the correctness of the fixed ML helper functions.
+
+Verification: Ran all 15 tests locally and checked the successful GitHub Actions workflow.
+
+Reflection
+
+AI assistance helped me understand unfamiliar coding concepts and identify possible errors. I reviewed the suggested changes and verified them through Python execution and automated tests. This assessment improved my understanding of data preprocessing, machine learning, debugging and testing.
