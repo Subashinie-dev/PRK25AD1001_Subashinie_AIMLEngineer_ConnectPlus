@@ -21,7 +21,7 @@ def split_and_scale(X, y, test_size=0.25, seed=42):
 
 def apply_threshold(probabilities, threshold=0.5):
     """Return 1 when the churn probability is AT LEAST the threshold, else 0."""
-    return [1 if p > threshold else 0 for p in probabilities]
+    return [1 if p >= threshold else 0 for p in probabilities]
 
 
 def confusion_counts(y_true, y_pred):
@@ -52,3 +52,4 @@ def f1(precision, recall):
     if precision + recall == 0:
         return 0.0
     return round((precision + recall) / 2, 3)
+
