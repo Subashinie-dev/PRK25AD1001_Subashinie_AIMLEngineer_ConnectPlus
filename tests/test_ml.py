@@ -93,3 +93,15 @@ def test_f1_harmonic_mean():
 
 def test_f1_both_zero():
     assert ml_utils.f1(0.0, 0.0) == 0.0
+
+def test_encode_labels_empty_input():
+    assert ml_utils.encode_labels([]) == []
+
+def test_load_raw_with_temporary_csv(tmp_path):
+    csv_file = tmp_path / "sample.csv"
+    csv_file.write_text("name,age\nAnu,21\nRavi,22\n")
+
+    df = prep.load_raw(str(csv_file))
+
+    assert len(df) == 2
+    assert list(df.columns) == ["name", "age"]
